@@ -96,6 +96,9 @@ button.g{background:linear-gradient(110deg,#0bbd88,#0b9d9a)}button.r{background:
 </div>
 </div>
 <div id="msg"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyC6BRBiz5RrJMoOG1AUhG0Dx1DkGuk7hvs",authDomain:"bd-smart-telecom.firebaseapp.com",projectId:"bd-smart-telecom",storageBucket:"bd-smart-telecom.firebasestorage.app",messagingSenderId:"412430451596",appId:"1:412430451596:web:bc017ebf7364f1e051cca9"});
 const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue,ADMIN='01745441071@bdsmart.app',PH=/^01\d{9}$/;let unsub=null,OFF=[],U=[];
@@ -103,7 +106,7 @@ const $=i=>document.getElementById(i),esc=x=>String(x==null?'':x).replace(/[&<>"
 const DEF=[{tag:'INTERNET',title:'2 GB',desc:'মেয়াদ ৩ দিন',price:49,on:true},{tag:'MINUTES',title:'100 মিনিট',desc:'মেয়াদ ৭ দিন',price:79,on:true},{tag:'COMBO',title:'5 GB + 100 মিনিট',desc:'মেয়াদ ৭ দিন',price:149,on:true}];
 const SD={payNumber:'01745441071',minAdd:10,minCashout:50,maxCashout:5000,addOn:true,cashoutOn:true,orderOn:true};
 function msg(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(window.mt);window.mt=setTimeout(()=>m.style.display='none',3500)}
-async function signin(){try{await auth.signInWithEmailAndPassword($('ph').value.trim()+'@bdsmart.app',$('pw').value)}catch(e){msg('নম্বর বা পাসওয়ার্ড ভুল')}}
+async function signin(){const phone=$('ph').value.trim(),password=$('pw').value;if(!/^01\d{9}$/.test(phone))return msg('সঠিক ১১ সংখ্যার Admin মোবাইল নম্বর দিন');if(!password)return msg('পাসওয়ার্ড দিন');try{await auth.signInWithEmailAndPassword(phone+'@bdsmart.app',password)}catch(e){console.error('Admin login failed:',e);const errors={'auth/invalid-email':'মোবাইল নম্বরের ফরম্যাট ভুল','auth/user-not-found':'এই Admin অ্যাকাউন্ট Firebase-এ নেই','auth/wrong-password':'পাসওয়ার্ড ভুল','auth/invalid-credential':'মোবাইল নম্বর বা পাসওয়ার্ড ভুল','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে, কিছুক্ষণ পর চেষ্টা করুন','auth/network-request-failed':'ইন্টারনেট সংযোগ পরীক্ষা করুন'};msg(errors[e.code]||('Login ব্যর্থ: '+(e.code||'অজানা সমস্যা')))}}
 function show(t){['req','hist','offer','set','user','sec'].forEach(x=>$('tab_'+x).style.display=x===t?'block':'none');document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='hist')loadHist();if(t==='offer')loadOffers();if(t==='set')loadSet();if(t==='user')loadUsers()}
 const fmt=r=>r.createdAt?r.createdAt.toDate().toLocaleString('en-GB'):'';
 auth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}const ok=u&&u.email===ADMIN;$('login').style.display=ok?'none':'block';$('panel').style.display=ok?'block':'none';if(u&&!ok){msg('এই অ্যাকাউন্ট Admin না');auth.signOut();return}if(!ok)return;
