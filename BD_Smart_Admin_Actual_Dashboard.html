@@ -1,0 +1,145 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BD Smart Admin</title>
+<style>
+:root{--navy:#080d45;--navy2:#111b75;--blue:#176cff;--purple:#762cff;--ink:#10165d;--muted:#6c72a8;--line:#e7e8ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,"Noto Sans Bengali",sans-serif;color:var(--ink);background:linear-gradient(135deg,#eef0ff,#f8f8ff 48%,#e7eaff)}
+button{border:0;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:750;cursor:pointer;color:white;background:linear-gradient(110deg,#167cff,#543bff);box-shadow:0 7px 18px #4e52dd30;transition:.18s}
+button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button.g{background:linear-gradient(110deg,#08bd8a,#009b80)}button.r{background:linear-gradient(110deg,#fa6478,#dc315d)}button.o{background:#f2f3ff;color:#424b92;border:1px solid #e0e2ff;box-shadow:none}
+#login{position:relative;max-width:420px;margin:9vh auto;padding:30px!important;background:#fff!important;border:1px solid #e3e6ff!important;border-radius:24px!important;box-shadow:0 24px 70px #141a6530!important;color:#14175d}
+#login:before{content:"BD Smart Admin";display:block;font-size:25px;font-weight:850;margin-bottom:4px}
+#login:after{content:"Admin Control Panel";display:block;color:#777eaf;font-size:13px;margin-bottom:18px}
+label{font-size:12px;color:#7076a5;display:block;margin:12px 0 5px;font-weight:700}
+input,select{width:100%;box-sizing:border-box;padding:12px 14px;margin:4px 0;border:1px solid #dfe3f6;border-radius:11px;background:#f8f9ff;color:#171c5d;font-size:14px;outline:none}
+input:focus,select:focus{border-color:#668bff;box-shadow:0 0 0 3px #3978ff18}
+input[type=checkbox]{width:auto}
+#panel{display:none;min-height:100vh}
+.shell{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:radial-gradient(circle at 20% 0%,#4223a5 0,transparent 34%),linear-gradient(160deg,#090c4a,#10115f 62%,#070b3b);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:12px;box-shadow:8px 0 28px #15145b22}
+.brand{text-align:center;padding:4px 6px 22px;border-bottom:1px solid #ffffff30;margin-bottom:8px}
+.brand-logo{width:64px;height:64px;border-radius:20px;margin:0 auto 10px;display:grid;place-items:center;background:linear-gradient(145deg,#05d6ee,#5c37ff);font-size:34px;box-shadow:0 9px 25px #00c5ff35}
+.brand strong{display:block;font-size:23px;line-height:1.15}.brand span{display:block;color:#c9caff;font-size:12px;margin-top:7px}
+.nav{display:grid;gap:7px}
+.tb.navbtn{width:100%;text-align:left;display:flex;align-items:center;gap:12px;padding:13px 14px;background:transparent;color:#dfe3ff;border:1px solid transparent;box-shadow:none;border-radius:13px}
+.tb.navbtn:hover{background:#ffffff12;transform:none}
+.tb.navbtn.on{background:linear-gradient(110deg,#7135f5,#3159f6);color:white;border-color:#ffffff25;box-shadow:0 9px 20px #382bba66}
+.nav-ico{font-size:19px;width:25px;text-align:center}
+.side-note{margin-top:auto;padding:15px;border-radius:17px;background:linear-gradient(145deg,#20168b,#4615bd);border:1px solid #ffffff25;text-align:center;color:#e6e7ff;font-size:12px;line-height:1.7}
+.main{min-width:0}
+.topbar{height:105px;padding:20px 30px;display:flex;align-items:center;justify-content:space-between;gap:18px;color:white;background:linear-gradient(110deg,#09104f,#092c9d 68%,#4911bb);box-shadow:0 8px 25px #242a9b30}
+.top-title{font-size:25px;font-weight:850}.top-sub{font-size:13px;color:#cbd3ff;margin-top:3px}
+.admin-pill{display:flex;align-items:center;gap:10px;background:#ffffff12;border:1px solid #ffffff20;padding:10px 14px;border-radius:15px;font-size:13px}
+.online-dot{width:9px;height:9px;border-radius:50%;background:#00e5a0;display:inline-block;box-shadow:0 0 0 4px #00e5a022;margin-right:5px}
+.content{padding:25px 28px 35px;max-width:1600px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.stat{min-height:125px;border-radius:20px;padding:20px;color:#fff;display:flex;align-items:center;gap:15px;box-shadow:0 12px 24px #383ca333}
+.stat:nth-child(1){background:linear-gradient(120deg,#08b9f4,#0755f4)}
+.stat:nth-child(2){background:linear-gradient(120deg,#0bd99b,#008b78)}
+.stat:nth-child(3){background:linear-gradient(120deg,#a52bff,#4b0acb)}
+.stat:nth-child(4){background:linear-gradient(120deg,#ffca20,#ff6a00)}
+.stat-ico{width:60px;height:60px;border-radius:50%;background:#ffffff25;display:grid;place-items:center;font-size:27px;flex:none}
+.stat b{display:block;font-size:29px;line-height:1.15}.stat span{display:block;font-size:13px;opacity:.95;margin-top:6px}
+.workgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px}
+.panelbox{background:#ffffffed;border:1px solid #fff;border-radius:21px;padding:20px;box-shadow:0 12px 30px #353b9c16;min-width:0}
+.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:2px solid #e9e4ff;margin-bottom:12px}
+.panelhead h3{font-size:21px;margin:0;color:#11145e}
+#tab_req .c,#tab_hist .c,#tab_offer .c,#tab_set .c,#tab_user .c,#tab_sec .c{background:#fff;border:1px solid #e7e9fb;border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 5px 16px #17246b0a}
+.c small{color:#747ba6;display:block;margin:6px 0;line-height:1.6}
+.row{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.amt{font-size:24px;font-weight:850;color:#14185e;margin:8px 0}
+.t{font-size:10px;font-weight:850;letter-spacing:.6px;padding:5px 9px;border-radius:30px;background:#edf0ff;color:#4d56c7}
+.quick{display:grid;gap:10px}
+.quick button{width:100%;text-align:left;padding:15px}
+.quick h3{margin:0 0 14px;font-size:20px}
+#tab_hist,#tab_offer,#tab_set,#tab_user,#tab_sec{display:none}
+#msg{position:fixed;left:50%;right:auto;bottom:20px;transform:translateX(-50%);background:#11194f;color:white;padding:13px 20px;border-radius:12px;display:none;z-index:99;box-shadow:0 12px 30px #0003;max-width:90vw}
+@media(max-width:1000px){.shell{grid-template-columns:205px minmax(0,1fr)}.content{padding:20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.workgrid{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.shell{display:block}.sidebar{padding:12px;gap:8px}.brand{display:flex;align-items:center;text-align:left;padding:4px 8px 12px;margin:0}.brand-logo{width:42px;height:42px;font-size:23px;margin:0 10px 0 0}.brand strong{font-size:18px}.brand span{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:4px}.tb.navbtn{width:auto;white-space:nowrap;padding:10px 12px;font-size:12px}.nav-ico{width:auto}.side-note{display:none}.topbar{height:auto;padding:16px;align-items:flex-start}.top-title{font-size:19px}.top-sub{font-size:11px}.admin-pill{font-size:11px;padding:8px}.content{padding:14px}.stats{gap:9px}.stat{min-height:96px;padding:12px;gap:9px;border-radius:15px}.stat-ico{width:42px;height:42px;font-size:20px}.stat b{font-size:23px}.stat span{font-size:11px}.panelbox{padding:14px;border-radius:16px}.panelhead h3{font-size:17px}.quick{grid-template-columns:1fr}.amt{font-size:21px}}
+</style></head><body>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b145f'/%3E%3Cpath d='M50 15 29 82h8l13-43 13 43h8L50 15Z' fill='%2300d9ef'/%3E%3Cpath d='M20 35a42 42 0 0 1 60 0M29 45a29 29 0 0 1 42 0M38 55a17 17 0 0 1 24 0' fill='none' stroke='%237c5cff' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<div id="login" class="c">
+  <input id="ph" placeholder="Admin মোবাইল নম্বর" maxlength="11" inputmode="numeric">
+  <input id="pw" type="password" placeholder="পাসওয়ার্ড">
+  <div class="row"><button onclick="signin()">Login</button></div>
+</div>
+<div id="panel">
+ <div class="shell">
+  <aside class="sidebar">
+   <div class="brand"><div class="brand-logo">📡</div><div><strong>BD Smart <span style="display:inline;color:#d5aaff">Admin</span></strong><span>Smart Admin Dashboard</span></div></div>
+   <nav class="nav">
+    <button class="tb navbtn on" data-t="req" onclick="show('req')"><span class="nav-ico">▦</span> ড্যাশবোর্ড</button>
+    <button class="tb navbtn" data-t="req" onclick="show('req')"><span class="nav-ico">🔔</span> অনুরোধ <span id="cnt" style="margin-left:auto;background:#ff315f;border-radius:20px;padding:2px 8px">0</span></button>
+    <button class="tb navbtn" data-t="hist" onclick="show('hist')"><span class="nav-ico">◷</span> ইতিহাস</button>
+    <button class="tb navbtn" data-t="offer" onclick="show('offer')"><span class="nav-ico">🎁</span> অফার</button>
+    <button class="tb navbtn" data-t="set" onclick="show('set')"><span class="nav-ico">⚙</span> সেটিংস</button>
+    <button class="tb navbtn" data-t="user" onclick="show('user')"><span class="nav-ico">♙</span> ইউজার</button>
+    <button class="tb navbtn" data-t="sec" onclick="show('sec')"><span class="nav-ico">🛡</span> সিকিউরিটি</button>
+   </nav>
+   <div class="side-note">🚀 <b>BD Smart Telecom</b><br>Smart Management<br>Better Service</div>
+   <button class="r" onclick="auth.signOut()">⇥ Logout</button>
+  </aside>
+  <main class="main">
+   <header class="topbar"><div><div class="top-title">BD Smart Admin</div><div class="top-sub">Smart Admin Dashboard · Manage Everything from Here</div></div><div class="admin-pill"><span class="online-dot"></span> Online &nbsp; | &nbsp; Admin</div></header>
+   <div class="content">
+    <div class="stats">
+     <div class="stat"><div class="stat-ico">⇩</div><div><b id="statPending">0</b><span>Pending Requests</span></div></div>
+     <div class="stat"><div class="stat-ico">♙</div><div><b>Admin</b><span>Control Center</span></div></div>
+     <div class="stat"><div class="stat-ico">▥</div><div><b>6</b><span>Management Sections</span></div></div>
+     <div class="stat"><div class="stat-ico">✓</div><div><b>Secure</b><span>Firebase Connected</span></div></div>
+    </div>
+    <div class="workgrid">
+     <section class="panelbox">
+      <div id="tab_req">
+       <div class="panelhead"><h3>🔔 Pending Requests (<span id="cntHead">0</span>)</h3><button onclick="location.reload()">↻ Refresh</button></div>
+       <div id="list"></div>
+      </div>
+      <div id="tab_hist" style="display:none"><div class="panelhead"><h3>◷ অনুরোধের ইতিহাস</h3></div><div id="hlist"></div></div>
+      <div id="tab_offer" style="display:none"><div class="panelhead"><h3>🎁 অফার ম্যানেজমেন্ট</h3></div><div id="olist"></div><div class="row"><button class="o" onclick="addOffer()">＋ নতুন অফার</button><button class="g" onclick="saveOffers()">Save</button></div></div>
+      <div id="tab_set" style="display:none"><div class="panelhead"><h3>⚙ সেটিংস</h3></div><div class="c">
+       <label>Pay number (user যে নম্বরে Send Money করবে)</label><input id="s_pay" maxlength="11">
+       <label>Add Money — সর্বনিম্ন (৳)</label><input id="s_minAdd" type="number">
+       <label>Cash Out — সর্বনিম্ন (৳)</label><input id="s_minCashout" type="number">
+       <label>Cash Out — সর্বোচ্চ, প্রতি অনুরোধে (৳)</label><input id="s_maxCashout" type="number">
+       <label><input type="checkbox" id="s_addOn">Add Money চালু</label><label><input type="checkbox" id="s_cashoutOn">Cash Out চালু</label><label><input type="checkbox" id="s_orderOn">রিচার্জ/বিল/প্যাকেজ অর্ডার চালু</label>
+       <div class="row"><button class="g" onclick="saveSet()">Save</button></div></div></div>
+      <div id="tab_user" style="display:none"><div class="panelhead"><h3>♙ ইউজার ম্যানেজমেন্ট</h3></div><div id="ulist"></div></div>
+      <div id="tab_sec" style="display:none"><div class="panelhead"><h3>🛡 সিকিউরিটি</h3></div><div class="c"><h3>পাসওয়ার্ড বদলান</h3><input id="cpw" type="password" placeholder="বর্তমান পাসওয়ার্ড"><input id="npw" type="password" placeholder="নতুন পাসওয়ার্ড (৬+ অক্ষর)"><div class="row"><button onclick="chpw()">বদলান</button></div></div><div class="c"><small>ইউজার ব্লক করতে "ইউজার" ট্যাব ব্যবহার করুন। ব্লক করা ইউজার নতুন অনুরোধ দিতে পারে না।</small></div></div>
+     </section>
+     <aside class="panelbox quick"><h3>⚡ Quick Actions</h3><button class="g" onclick="show('offer')">＋ নতুন অফার যোগ করুন</button><button onclick="show('set')">⚙ সেটিংস আপডেট করুন</button><button onclick="show('user')">♙ ইউজার ম্যানেজ করুন</button><button class="r" onclick="show('sec')">🛡 পাসওয়ার্ড পরিবর্তন</button></aside>
+    </div>
+    <div class="panelbox" style="margin-top:16px;display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;color:#525b9e;font-size:13px"><b>🛡 সুরক্ষিত ও নির্ভরযোগ্য</b><span>Powered by Firebase</span><span>BD Smart Telecom · Admin Panel</span></div>
+   </div>
+  </main>
+ </div>
+</div>
+<div id="msg"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({apiKey:"AIzaSyC6BRBiz5RrJMoOG1AUhG0Dx1DkGuk7hvs",authDomain:"bd-smart-telecom.firebaseapp.com",projectId:"bd-smart-telecom",storageBucket:"bd-smart-telecom.firebasestorage.app",messagingSenderId:"412430451596",appId:"1:412430451596:web:bc017ebf7364f1e051cca9"});
+const auth=firebase.auth(),db=firebase.firestore(),FV=firebase.firestore.FieldValue,ADMIN='01745441071@bdsmart.app',PH=/^01\d{9}$/;let unsub=null,OFF=[],U=[];
+const $=i=>document.getElementById(i),esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEF=[{tag:'INTERNET',title:'2 GB',desc:'মেয়াদ ৩ দিন',price:49,on:true},{tag:'MINUTES',title:'100 মিনিট',desc:'মেয়াদ ৭ দিন',price:79,on:true},{tag:'COMBO',title:'5 GB + 100 মিনিট',desc:'মেয়াদ ৭ দিন',price:149,on:true}];
+const SD={payNumber:'01745441071',minAdd:10,minCashout:50,maxCashout:5000,addOn:true,cashoutOn:true,orderOn:true};
+function msg(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(window.mt);window.mt=setTimeout(()=>m.style.display='none',3500)}
+async function signin(){try{await auth.signInWithEmailAndPassword($('ph').value.trim()+'@bdsmart.app',$('pw').value)}catch(e){msg('নম্বর বা পাসওয়ার্ড ভুল')}}
+function show(t){['req','hist','offer','set','user','sec'].forEach(x=>$('tab_'+x).style.display=x===t?'block':'none');document.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='hist')loadHist();if(t==='offer')loadOffers();if(t==='set')loadSet();if(t==='user')loadUsers()}
+const fmt=r=>r.createdAt?r.createdAt.toDate().toLocaleString('en-GB'):'';
+auth.onAuthStateChanged(u=>{if(unsub){unsub();unsub=null}const ok=u&&u.email===ADMIN;$('login').style.display=ok?'none':'block';$('panel').style.display=ok?'block':'none';if(u&&!ok){msg('এই অ্যাকাউন্ট Admin না');auth.signOut();return}if(!ok)return;
+unsub=db.collection('requests').where('status','==','pending').onSnapshot(q=>{const l=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.createdAt?a.createdAt.toMillis():0)-(b.createdAt?b.createdAt.toMillis():0));$('cnt').textContent=l.length;$('cntHead').textContent=l.length;$('statPending').textContent=l.length;
+$('list').innerHTML=l.map(r=>{const T={add:'ADD MONEY',cashout:'CASH OUT',order:'ORDER'}[r.type];const det=r.type==='add'?'TrxID: <b>'+esc(r.trx)+'</b><br>'+esc(r.method)+' থেকে '+esc(r.number)+' নম্বর পাঠিয়েছে<br>👉 statement-এ TrxID মিলিয়ে নিন':r.type==='cashout'?esc(r.method)+' → <b>'+esc(r.number)+'</b><br>👉 নিজে Send Money করে "Paid" চাপুন':esc(r.title)+'<br>'+esc(r.method)+' • <b>'+esc(r.number)+'</b><br>👉 নিজে রিচার্জ/বিল দিয়ে "Done" চাপুন';
+return '<div class="c"><span class="t">'+T+'</span> <small>User: '+esc(r.phone)+' • '+fmt(r)+'</small><div class="amt">৳'+Number(r.amount).toLocaleString('en-BD')+'</div><small>'+det+'</small><div class="row"><button class="g" onclick="act(\''+esc(r.id)+'\',true)">✔ '+(r.type==='add'?'Approve':r.type==='cashout'?'Paid':'Done')+'</button><button class="r" onclick="act(\''+esc(r.id)+'\',false)">✖ Reject'+(r.type==='add'?'':' (ফেরত)')+'</button></div></div>'}).join('')||'<div class="c" style="text-align:center;padding:48px 15px"><div style="font-size:58px;margin-bottom:12px">📭</div><b style="font-size:21px;color:#17165f">কোনো pending অনুরোধ নেই!</b><small>নতুন অনুরোধ এলে এখানে দেখানো হবে।</small></div>'},e=>msg('লোড হয়নি: '+e.code))});
+async function act(id,ok){if(!confirm(ok?'নিশ্চিত?':'Reject করবেন?'))return;try{await db.runTransaction(async t=>{const rr=db.collection('requests').doc(id),rs=await t.get(rr);if(!rs.exists||rs.data().status!=='pending')throw new Error('done');const d=rs.data();let st,inc=0;if(ok){st=d.type==='add'?'approved':d.type==='cashout'?'paid':'done';if(d.type==='add')inc=d.amount}else{st='rejected';if(d.type!=='add')inc=d.amount}if(inc)t.update(db.collection('users').doc(d.uid),{balance:FV.increment(inc)});t.update(rr,{status:st,processedAt:FV.serverTimestamp()})});msg('সম্পন্ন')}catch(e){msg(e.message==='done'?'আগেই প্রসেস হয়েছে':'ব্যর্থ: '+(e.code||e.message))}}
+async function loadHist(){try{const q=await db.collection('requests').orderBy('createdAt','desc').limit(50).get();$('hlist').innerHTML=q.docs.map(d=>d.data()).map(r=>'<div class="c"><span class="t">'+esc(r.type)+'</span> <b>'+esc(r.status)+'</b><div class="amt">৳'+Number(r.amount).toLocaleString('en-BD')+'</div><small>'+esc(r.phone)+' • '+esc(r.title||'')+' '+esc(r.number)+(r.trx?' • '+esc(r.trx):'')+' • '+fmt(r)+'</small></div>').join('')||'<div class="c">কিছু নেই</div>'}catch(e){msg('লোড হয়নি')}}
+async function loadOffers(){try{const s=await db.doc('config/offers').get();OFF=s.exists&&Array.isArray(s.data().items)?s.data().items:DEF.map(x=>({...x}));drawOffers()}catch(e){msg('লোড হয়নি')}}
+function drawOffers(){$('olist').innerHTML=OFF.map((o,i)=>'<div class="c"><label>ট্যাগ (INTERNET/MINUTES/COMBO)</label><input id="o_tag'+i+'" value="'+esc(o.tag)+'"><label>নাম</label><input id="o_title'+i+'" value="'+esc(o.title)+'"><label>বিবরণ</label><input id="o_desc'+i+'" value="'+esc(o.desc)+'"><label>দাম (৳)</label><input id="o_price'+i+'" type="number" value="'+esc(o.price)+'"><label><input type="checkbox" id="o_on'+i+'" '+(o.on?'checked':'')+'>চালু</label><div class="row"><button class="r" onclick="delOffer('+i+')">মুছুন</button></div></div>').join('')}
+function readOffers(){OFF=OFF.map((o,i)=>({tag:$('o_tag'+i).value.trim(),title:$('o_title'+i).value.trim(),desc:$('o_desc'+i).value.trim(),price:Math.round(Number($('o_price'+i).value)),on:$('o_on'+i).checked}))}
+function addOffer(){readOffers();OFF.push({tag:'NEW',title:'নতুন অফার',desc:'',price:50,on:true});drawOffers()}
+function delOffer(i){readOffers();OFF.splice(i,1);drawOffers()}
+async function saveOffers(){readOffers();if(OFF.some(o=>!o.title||!(o.price>=10)))return msg('নাম দিন, দাম কমপক্ষে ৳10');try{await db.doc('config/offers').set({items:OFF});msg('অফার Save হয়েছে')}catch(e){msg('Save হয়নি')}}
+async function loadSet(){try{const s=await db.doc('config/settings').get();const d=Object.assign({},SD,s.exists?s.data():{});$('s_pay').value=d.payNumber;$('s_minAdd').value=d.minAdd;$('s_minCashout').value=d.minCashout;$('s_maxCashout').value=d.maxCashout;['addOn','cashoutOn','orderOn'].forEach(k=>$('s_'+k).checked=d[k]!==false)}catch(e){msg('লোড হয়নি')}}
+async function saveSet(){const d={payNumber:$('s_pay').value.trim(),minAdd:Math.round(Number($('s_minAdd').value)),minCashout:Math.round(Number($('s_minCashout').value)),maxCashout:Math.round(Number($('s_maxCashout').value)),addOn:$('s_addOn').checked,cashoutOn:$('s_cashoutOn').checked,orderOn:$('s_orderOn').checked};if(!PH.test(d.payNumber))return msg('সঠিক Pay number দিন');if(!(d.minAdd>=10)||!(d.minCashout>=10)||!(d.maxCashout>=d.minCashout))return msg('Limit সঠিক নয় (সর্বনিম্ন ৳10, max ≥ min)');try{await db.doc('config/settings').set(d);msg('Settings Save হয়েছে')}catch(e){msg('Save হয়নি')}}
+async function loadUsers(){try{const q=await db.collection('users').limit(200).get();U=q.docs.map(d=>({id:d.id,...d.data()}));$('ulist').innerHTML=U.map((u,i)=>'<div class="c"><b>'+esc(u.phone)+'</b> '+(u.blocked?'<span class="t" style="background:#d332">BLOCKED</span>':'')+'<div class="amt">৳'+Number(u.balance||0).toLocaleString('en-BD')+'</div><div class="row"><button class="'+(u.blocked?'g':'r')+'" onclick="blk('+i+')">'+(u.blocked?'Unblock':'Block')+'</button></div></div>').join('')||'<div class="c">কোনো ইউজার নেই</div>'}catch(e){msg('লোড হয়নি')}}
+async function blk(i){const u=U[i];if(!confirm((u.blocked?'Unblock':'Block')+' '+u.phone+'?'))return;try{await db.collection('users').doc(u.id).update({blocked:u.blocked?FV.delete():true});loadUsers()}catch(e){msg('ব্যর্থ')}}
+async function chpw(){const u=auth.currentUser,np=$('npw').value;if(np.length<6)return msg('নতুন পাসওয়ার্ড কমপক্ষে ৬ অক্ষর');try{await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,$('cpw').value));await u.updatePassword(np);msg('পাসওয়ার্ড বদলেছে');$('cpw').value=$('npw').value=''}catch(e){msg('বর্তমান পাসওয়ার্ড ভুল')}}
+</script></body></html>
