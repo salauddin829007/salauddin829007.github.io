@@ -95,6 +95,7 @@ const ph=()=>me?me.email.split('@')[0]:'';
 const TG_WORKER_URL = "https://little-paper-aec1bd-smart-pay-telegram.rjridoy9007.workers.dev";
 
 async function sendTelegram(type, details, amount = "") {
+  console.log("TELEGRAM FUNCTION CALLED:", type);
   try {
     const user = auth.currentUser;
     if (!user) return;
