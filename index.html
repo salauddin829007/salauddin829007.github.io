@@ -135,7 +135,8 @@ if(type==='cashout'){
  await sendTelegram('cashout','মাধ্যম: '+method+' | নম্বর: '+number,amt);
 }else if(type==='order'){
  await sendTelegram('request','সেবা: '+title+' | মাধ্যম: '+method+' | নম্বর: '+number,amt);
-}()}
+}
+}
 let busy=false;
 async function submitForm(){if(busy)return;const s=services[active];const v={};s[2].forEach(([n])=>{v[n]=document.getElementById('field_'+n).value.trim()});const amt=Math.round(Number(v.amount));
 try{
