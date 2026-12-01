@@ -41,8 +41,97 @@ body.locked #authswitch{color:#66718c}body.locked #authswitch a{color:#4f46e5;fo
 body.locked .modal{overflow:auto;max-height:94vh}
 @media(max-width:720px){.service{padding:17px 8px}.hero h1{font-size:26px}.balance strong{font-size:28px}.panel{padding:16px}.top{padding-top:17px}}
 </style>
+<style>
+/* ===== Modern UI v3 ===== */
+:root{--blue:#5b5bf0;--ink:#101a3d;--soft:#eef1ff;--shadow:0 10px 35px -12px #1c2f7a30}
+html{-webkit-font-smoothing:antialiased}
+body{background:radial-gradient(900px 420px at 0 0,#e4eaff 0,transparent 60%),radial-gradient(700px 400px at 100% 30%,#e9f9fb 0,transparent 60%),#f5f7fd}
+.top{background:linear-gradient(130deg,#0e1640 0%,#243a9a 50%,#5b5bf0 100%);padding:18px 5vw 34px;border-radius:0 0 34px 34px;box-shadow:0 18px 50px -20px #243a9a88}
+.top:before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,#6ee7f455,transparent 70%);left:-100px;bottom:-170px;pointer-events:none}
+.topbar,.hero{position:relative;z-index:1}
+.topbar{flex-wrap:wrap}
+.brand{font-size:19px}
+.logo{width:40px;height:40px}
+.toplinks span{opacity:.85;cursor:pointer;padding:6px 2px}.toplinks span:hover{opacity:1}
+/* user box */
+#authbox{display:flex;align-items:center;gap:8px}
+.usr{display:flex;align-items:center;gap:11px;background:#ffffff1c;border:1px solid #ffffff30;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:6px 16px 6px 6px;border-radius:999px;min-width:0}
+.avatar{position:relative;flex:none;width:46px;height:46px;border-radius:50%;cursor:pointer;display:grid;place-items:center;background:linear-gradient(145deg,#6ee7f4,#8294ff);color:#14265e;font-weight:800;font-size:19px;box-shadow:0 0 0 2px #fff,0 6px 16px #0a143a55;overflow:visible}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.avatar .cam{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#fff;color:#243a9a;display:grid;place-items:center;font-size:11px;box-shadow:0 2px 8px #0a143a55;transition:.15s}
+.avatar:hover .cam{transform:scale(1.15)}
+.uinfo{display:flex;flex-direction:column;min-width:0;line-height:1.25;cursor:pointer}
+.uname{font-size:14.5px;font-weight:700;color:#fff;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uname.empty{opacity:.8;font-weight:600;text-decoration:underline dotted}
+.unum{font-size:12px;color:#cfdcff;letter-spacing:.3px}
+#authbox .pill{padding:9px 14px;font-size:13px;cursor:pointer;transition:.15s;background:#ffffff18}
+#authbox .pill:hover{background:#ffffff30}
+.hero{margin-top:26px}
+.hero h1{font-size:clamp(25px,4vw,38px);font-weight:800}
+.balance{border-radius:24px;background:linear-gradient(150deg,#ffffff2b,#ffffff0d);border:1px solid #ffffff38;box-shadow:0 18px 40px -16px #060f3a88}
+.balance strong{font-size:30px;letter-spacing:-.5px}
+.balance .pill{background:#ffffff1f;transition:.15s}.balance .pill:hover{background:#ffffff38}
+/* cards */
+.main{margin-top:26px}
+.service{border-radius:22px;padding:20px 10px;background:#fff;border:1px solid #eaeefb;box-shadow:var(--shadow)}
+.service:hover{transform:translateY(-5px);box-shadow:0 18px 36px -14px #3a4fc245;border-color:#c9d3ff}
+.service:active{transform:scale(.97)}
+.ico{width:54px;height:54px;border-radius:18px;font-size:25px;box-shadow:none}
+.services .service:nth-child(1) .ico{background:linear-gradient(145deg,#e0e7ff,#c7d2fe)}
+.services .service:nth-child(2) .ico{background:linear-gradient(145deg,#cffafe,#a5f3fc)}
+.services .service:nth-child(3) .ico{background:linear-gradient(145deg,#dcfce7,#bbf7d0)}
+.services .service:nth-child(4) .ico{background:linear-gradient(145deg,#fce7f3,#fbcfe8)}
+.services .service:nth-child(5) .ico{background:linear-gradient(145deg,#fef3c7,#fde68a)}
+.services .service:nth-child(6) .ico{background:linear-gradient(145deg,#fef9c3,#fde047aa)}
+.services .service:nth-child(7) .ico{background:linear-gradient(145deg,#ffedd5,#fed7aa)}
+.services .service:nth-child(8) .ico{background:linear-gradient(145deg,#dbeafe,#bfdbfe)}
+.services .service:nth-child(9) .ico{background:linear-gradient(145deg,#ede9fe,#ddd6fe)}
+.services .service:nth-child(10) .ico{background:linear-gradient(145deg,#f1f5f9,#e2e8f0)}
+.panel{border-radius:24px;border:1px solid #eaeefb;box-shadow:var(--shadow);padding:22px}
+.panel h3{font-size:18px;letter-spacing:-.2px}
+.chip{border-radius:999px;padding:8px 15px;border:1px solid #e3e8f8;background:#fff;color:#4a5680;transition:.15s}
+.chip:hover{border-color:#b8c4ff}
+.chip.on{background:linear-gradient(100deg,#5b5bf0,#3b6cf3);border-color:transparent;box-shadow:0 6px 14px -4px #5b5bf070}
+.psearch{border-radius:14px;padding:13px 15px;background:#f7f9ff;border-color:#e3e8f8}
+.psearch:focus{background:#fff;box-shadow:0 0 0 3px #5b5bf01c;border-color:#8c93f5}
+.pack{border-radius:20px;padding:16px;transition:.2s;border:1px solid #e8ecf9;position:relative}
+.pack:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px #3a4fc245;border-color:#c9d3ff}
+.pack strong{font-size:20px;letter-spacing:-.3px}
+.btn{border-radius:12px;padding:10px 14px;transition:.15s}.btn:hover{filter:brightness(1.07);transform:translateY(-1px)}.btn:active{transform:scale(.98)}
+.quick button{border-radius:16px;padding:13px 14px;border-color:#e8ecf9}
+.quick button:hover{transform:translateX(3px)}
+.transaction{padding:14px 2px;gap:12px}
+.tx-l{display:flex;align-items:center;gap:12px;min-width:0}
+.tx-ico{flex:none;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:17px}
+.tx-ico.in{background:#e3f8ef;color:#0e8a5f}.tx-ico.out{background:#eef1ff;color:#5b5bf0}
+.amount{white-space:nowrap}
+.foot{padding:30px}
+.toast{border-radius:14px;background:#101a3d;padding:13px 20px}
+/* modal */
+.modal{border-radius:26px;padding:24px}
+.modal input,.modal select{border-radius:13px;padding:13px 14px;background:#f8faff;border-color:#dfe5f6}
+.modal input:focus,.modal select:focus{background:#fff;border-color:#7c85f3;box-shadow:0 0 0 3px #5b5bf01a}
+.modal .sub{line-height:1.6}
+.pf-photo{display:flex;align-items:center;gap:16px;background:#f5f7ff;border:1px dashed #c9d3ff;border-radius:18px;padding:14px;margin-bottom:6px}
+.pf-photo .avatar{width:64px;height:64px;font-size:26px;box-shadow:0 0 0 3px #fff,0 6px 16px #5b5bf033}
+.pf-photo .btn{display:inline-block;font-size:13px;cursor:pointer}
+.pf-photo small{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+@media(max-width:720px){
+ .top{padding:16px 14px 26px;border-radius:0 0 28px 28px}
+ .topbar{gap:14px}
+ #authbox{order:3;width:100%}
+ .usr{flex:1}
+ .uname{max-width:none}
+ #authbox .pill{padding:10px 13px}
+ .hero{margin-top:20px}
+ .services{gap:10px}
+ .service{padding:17px 8px;border-radius:20px}
+ .panel{padding:16px;border-radius:22px}
+}
+</style>
 </head>
 <body class="locked loading">
+<input type="file" id="photoinput" accept="image/*" hidden onchange="onPhoto(event)">
 <header class="top"><div class="topbar"><div class="brand"><div class="logo">BD</div> BD Smart Telecom</div><div class="toplinks"><span>Home</span><span>Services</span><span>Packages</span><span>Support</span></div><div id="authbox"></div></div>
 <div class="hero"><div><h1>সব ডিজিটাল সেবা, এক জায়গায়</h1><p>রিচার্জ • ইন্টারনেট প্যাক • মিনিট • বিল পেমেন্ট</p></div><div class="balance"><small>Wallet Balance</small><strong id="balance">৳ 0.00</strong><button class="pill" style="margin-top:10px;cursor:pointer" onclick="openModal('add')">＋ Add Money</button> <button class="pill" style="margin-top:10px;cursor:pointer" onclick="openModal('cashout')">⬇ Cash Out</button> <button class="pill" style="margin-top:10px;cursor:pointer" onclick="openModal('support')">💬 Support</button></div></div></header>
 <main class="main"><div class="section-title"><h2>সেবা নির্বাচন করুন</h2><span>সহজ • দ্রুত • নিরাপদ</span></div>
@@ -121,13 +210,27 @@ async function sendTelegram(type, details, amount = "") {
   }
 }
 
-function openModal(key){active=key;const s=services[key];document.getElementById('modtitle').textContent=s[0];document.getElementById('modsub').textContent=key==='add'?'প্রথমে '+PAY_NUMBER+' (Personal) নম্বরে Send Money করুন, তারপর নিচের তথ্য দিন':(key==='pinlogin'?'সংরক্ষিত নম্বর: '+(localStorage.getItem('bdst_remembered_phone')||'')+' • শুধু PIN দিন':s[1]);const f=document.getElementById('fields');f.innerHTML='';s[2].forEach(([name,label,type,opts])=>{let l=document.createElement('label');l.textContent=label;f.appendChild(l);let el;if(type==='select'){el=document.createElement('select');(key==='support'&&name==='txn'?txOpts():opts).forEach(o=>{const val=Array.isArray(o)?o[0]:o,tx=Array.isArray(o)?o[1]:o;let op=document.createElement('option');op.textContent=tx;op.value=val;if(key==='buyfor'&&name==='operator'&&pendingBuy&&(pendingBuy.operator||fOp)===val)op.selected=true;el.appendChild(op)})}else{el=document.createElement('input');el.type=type;el.placeholder=label;if(type==='number')el.min='1';if(name==='phone'||name==='correct')el.maxLength=11;if(name==='password'||name==='password2'){el.maxLength=6;el.inputMode='numeric'}}el.id='field_'+name;f.appendChild(el);if(key==='recharge'&&name==='amount'){const d=document.createElement('div');d.className='chips';d.style.marginTop='8px';[20,49,100,150,200].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='৳'+a;b.onclick=()=>{el.value=a};d.appendChild(b)});f.appendChild(d)}if(key==='profile'&&userProfile[name])el.value=userProfile[name]});document.getElementById('authswitch').innerHTML=(key==='login'?'<p style="text-align:center;margin:14px 0 0;font-size:13px">নতুন অ্যাকাউন্ট? <a href="#" onclick="event.preventDefault();openModal(\'signup\')">Sign up</a></p>':key==='signup'?'<p style="text-align:center;margin:14px 0 0;font-size:13px">আগে অ্যাকাউন্ট আছে? <a href="#" onclick="event.preventDefault();openModal(\'login\')">Login</a></p>':key==='pinlogin'?'<p style="text-align:center;margin:14px 0 0;font-size:13px"><a href="#" onclick="event.preventDefault();localStorage.removeItem(\'bdst_remembered_phone\');openModal(\'login\')">অন্য নম্বর দিয়ে Login</a></p>':key==='support'?'<div class="supportbar"><a href="tel:'+esc(SUPPORT)+'">📞 কল করুন</a><a href="https://wa.me/88'+esc(SUPPORT)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>':'');if(['login','pinlogin','signup'].includes(key))document.getElementById('authswitch').insertAdjacentHTML('beforeend',(key!=='signup'?'<p style="text-align:center;margin:14px 0 0;font-size:13px">PIN ভুলে গেছেন? Admin-কে জানান</p>':'<p style="text-align:center;margin:14px 0 0;font-size:13px">সমস্যা হলে Admin-কে জানান</p>')+'<div class="supportbar"><a href="tel:'+esc(SUPPORT)+'">📞 কল করুন</a><a href="https://wa.me/88'+esc(SUPPORT)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>');document.getElementById('modalbg').style.display='flex';if(['login','pinlogin','signup'].includes(key))document.getElementById('modtitle').style.fontWeight='850'}
+function openModal(key){active=key;const s=services[key];document.getElementById('modtitle').textContent=s[0];document.getElementById('modsub').textContent=key==='add'?'প্রথমে '+PAY_NUMBER+' (Personal) নম্বরে Send Money করুন, তারপর নিচের তথ্য দিন':(key==='pinlogin'?'সংরক্ষিত নম্বর: '+(localStorage.getItem('bdst_remembered_phone')||'')+' • শুধু PIN দিন':s[1]);const f=document.getElementById('fields');f.innerHTML='';s[2].forEach(([name,label,type,opts])=>{let l=document.createElement('label');l.textContent=label;f.appendChild(l);let el;if(type==='select'){el=document.createElement('select');(key==='support'&&name==='txn'?txOpts():opts).forEach(o=>{const val=Array.isArray(o)?o[0]:o,tx=Array.isArray(o)?o[1]:o;let op=document.createElement('option');op.textContent=tx;op.value=val;if(key==='buyfor'&&name==='operator'&&pendingBuy&&(pendingBuy.operator||fOp)===val)op.selected=true;el.appendChild(op)})}else{el=document.createElement('input');el.type=type;el.placeholder=label;if(type==='number')el.min='1';if(name==='phone'||name==='correct')el.maxLength=11;if(name==='password'||name==='password2'){el.maxLength=6;el.inputMode='numeric'}}el.id='field_'+name;f.appendChild(el);if(key==='recharge'&&name==='amount'){const d=document.createElement('div');d.className='chips';d.style.marginTop='8px';[20,49,100,150,200].forEach(a=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent='৳'+a;b.onclick=()=>{el.value=a};d.appendChild(b)});f.appendChild(d)}if(key==='profile'&&userProfile[name])el.value=userProfile[name]});document.getElementById('authswitch').innerHTML=(key==='login'?'<p style="text-align:center;margin:14px 0 0;font-size:13px">নতুন অ্যাকাউন্ট? <a href="#" onclick="event.preventDefault();openModal(\'signup\')">Sign up</a></p>':key==='signup'?'<p style="text-align:center;margin:14px 0 0;font-size:13px">আগে অ্যাকাউন্ট আছে? <a href="#" onclick="event.preventDefault();openModal(\'login\')">Login</a></p>':key==='pinlogin'?'<p style="text-align:center;margin:14px 0 0;font-size:13px"><a href="#" onclick="event.preventDefault();localStorage.removeItem(\'bdst_remembered_phone\');openModal(\'login\')">অন্য নম্বর দিয়ে Login</a></p>':key==='support'?'<div class="supportbar"><a href="tel:'+esc(SUPPORT)+'">📞 কল করুন</a><a href="https://wa.me/88'+esc(SUPPORT)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>':'');if(['login','pinlogin','signup'].includes(key))document.getElementById('authswitch').insertAdjacentHTML('beforeend',(key!=='signup'?'<p style="text-align:center;margin:14px 0 0;font-size:13px">PIN ভুলে গেছেন? Admin-কে জানান</p>':'<p style="text-align:center;margin:14px 0 0;font-size:13px">সমস্যা হলে Admin-কে জানান</p>')+'<div class="supportbar"><a href="tel:'+esc(SUPPORT)+'">📞 কল করুন</a><a href="https://wa.me/88'+esc(SUPPORT)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div>');if(key==='profile'&&me)f.insertAdjacentHTML('afterbegin','<div class="pf-photo"><label class="avatar" for="photoinput">'+avatarInner()+'<span class="cam">📷</span></label><div><label for="photoinput" class="btn secondary" style="margin:0">📷 ছবি আপলোড</label><small>JPG / PNG • স্বয়ংক্রিয়ভাবে ছোট করা হবে</small></div></div>');document.getElementById('modalbg').style.display='flex';if(['login','pinlogin','signup'].includes(key))document.getElementById('modtitle').style.fontWeight='850'}
+/* ===== Profile photo + header user box ===== */
+function myPhoto(){if(!me)return'';if(userProfile.photo)return userProfile.photo;try{return localStorage.getItem('bdst_photo_'+me.uid)||''}catch(e){return''}}
+function avatarInner(){const src=myPhoto();if(src)return'<img src="'+esc(src)+'" alt="">';const n=(userProfile.name||ph()||'?').trim();return esc(n.charAt(0).toUpperCase())}
+function renderAuth(){const box=document.getElementById('authbox');if(!box||!me)return;const nm=(userProfile.name||'').trim();
+box.innerHTML='<div class="usr"><label class="avatar" for="photoinput" title="ছবি আপলোড করুন">'+avatarInner()+'<span class="cam">📷</span></label><div class="uinfo" onclick="openModal(\'profile\')"><span class="uname'+(nm?'':' empty')+'">'+(nm?esc(nm):'নাম যোগ করুন')+'</span><span class="unum">'+esc(ph())+'</span></div></div><button class="pill" onclick="openModal(\'profile\')">Profile</button><button class="pill" onclick="logoutApp()">Logout</button>'}
+function onPhoto(e){const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!me)return;if(!/^image\//.test(f.type))return toast('একটি ছবি বাছুন');
+const url=URL.createObjectURL(f),img=new Image();
+img.onerror=()=>{URL.revokeObjectURL(url);toast('ছবিটি পড়া যায়নি')};
+img.onload=async()=>{const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(img.width,img.height);x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);
+const data=c.toDataURL('image/jpeg',.82),uid=me.uid;
+try{localStorage.setItem('bdst_photo_'+uid,data)}catch(_){}
+userProfile.photo=data;renderAuth();const pa=document.querySelector('.pf-photo .avatar');if(pa)pa.innerHTML=avatarInner()+'<span class="cam">📷</span>';
+try{await db.collection('users').doc(uid).update({photo:data});toast('প্রোফাইল ছবি আপডেট হয়েছে')}catch(err){console.error(err);toast('ছবি এই ডিভাইসে সেভ হয়েছে (সার্ভারে সেভ হয়নি)')}};
+img.src=url}
 function closeModal(){if(document.body.classList.contains('locked'))return;document.getElementById('modalbg').style.display='none'}
 function logoutApp(){localStorage.removeItem('bdst_remembered_phone');auth.signOut().then(()=>toast('Logout হয়েছে'))}
 function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>x.style.display='none',3200)}
 function txOpts(){const f=r=>(r.title||'')+(r.number?' → '+r.number:'')+' • ৳'+Number(r.amount||0).toLocaleString('en-BD')+(r.createdAt&&r.createdAt.toDate?' • '+r.createdAt.toDate().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'');return[['','— কোনো লেনদেন নয় / অন্য সমস্যা —']].concat(myTx.filter(r=>r.id).slice(0,20).map(r=>[r.id,f(r)]))}
 function renderBalance(){document.getElementById('balance').textContent='৳ '+balance.toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function renderTxns(list){myTx=list;const el=document.getElementById('txns');if(!list.length){el.innerHTML='<div class="transaction"><div>'+(me?'এখনো কোনো লেনদেন নেই':'লেনদেন দেখতে Login করুন')+'</div></div>';return}list.sort((a,b)=>(b.createdAt?b.createdAt.toMillis():Date.now())-(a.createdAt?a.createdAt.toMillis():Date.now()));el.innerHTML=list.map(r=>{const s=ST[r.status]||ST.pending,plus=r.type==='add';const t=r.type==='add'?'Add Money ('+r.method+') • '+r.trx:r.type==='cashout'?'Cash Out ('+r.method+') → '+r.number:r.title+' / '+r.number;return '<div class="transaction"><div>'+esc(t)+'<small><b style="color:'+s[1]+'">'+s[0]+'</b></small></div><div class="amount '+(plus?'positive':'')+'">'+(plus?'+':'−')+' ৳'+Number(r.amount).toLocaleString('en-BD')+'</div></div>'}).join('')}
+function renderTxns(list){myTx=list;const el=document.getElementById('txns');if(!list.length){el.innerHTML='<div class="transaction"><div>'+(me?'এখনো কোনো লেনদেন নেই':'লেনদেন দেখতে Login করুন')+'</div></div>';return}list.sort((a,b)=>(b.createdAt?b.createdAt.toMillis():Date.now())-(a.createdAt?a.createdAt.toMillis():Date.now()));el.innerHTML=list.map(r=>{const s=ST[r.status]||ST.pending,plus=r.type==='add';const t=r.type==='add'?'Add Money ('+r.method+') • '+r.trx:r.type==='cashout'?'Cash Out ('+r.method+') → '+r.number:r.title+' / '+r.number;return '<div class="transaction"><div class="tx-l"><span class="tx-ico '+(plus?'in':'out')+'">'+(plus?'↓':'↑')+'</span><div>'+esc(t)+'<small><b style="color:'+s[1]+'">'+s[0]+'</b></small></div></div><div class="amount '+(plus?'positive':'')+'">'+(plus?'+':'−')+' ৳'+Number(r.amount).toLocaleString('en-BD')+'</div></div>'}).join('')}
 function errMsg(e){const c=e&&e.code||'';if(c==='off')return'এই সেবা এখন বন্ধ বা অ্যাকাউন্ট ব্লক আছে';if(c==='low')return'ব্যালেন্স পর্যাপ্ত নয়';if(c==='auth/email-already-in-use')return'এই নম্বর আগেই রেজিস্টার করা';if(['auth/invalid-credential','auth/wrong-password','auth/user-not-found','auth/invalid-login-credentials'].includes(c))return'নম্বর বা পাসওয়ার্ড ভুল';if(c==='auth/weak-password')return'পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দিন';if(c==='auth/network-request-failed'||c==='unavailable')return'ইন্টারনেট সংযোগ চেক করুন';if(c==='permission-denied')return'Firestore অনুমতি দেয়নি। Rules বা অ্যাকাউন্টের তথ্য পরীক্ষা করুন';return'কিছু ভুল হয়েছে, আবার চেষ্টা করুন'}
 async function debit(type,title,method,number,amt){if(blocked||(type==='order'&&!CFG.orderOn)||(type==='cashout'&&!CFG.cashoutOn))throw{code:'off'};if(amt>balance)throw{code:'low'};const b=db.batch();b.update(db.collection('users').doc(me.uid),{balance:FV.increment(-amt)});b.set(db.collection('requests').doc(),{uid:me.uid,phone:ph(),type,title,method,number,amount:amt,status:'pending',createdAt:FV.serverTimestamp()});await b.commit();
 
@@ -177,8 +280,8 @@ db.doc('config/offers').onSnapshot(x=>{offers=x.exists&&Array.isArray(x.data().i
 db.doc('config/settings').onSnapshot(x=>{if(x.exists){const d=x.data();PAY_NUMBER=d.payNumber||PAY_NUMBER;SUPPORT=d.supportNumber||SUPPORT;CFG=Object.assign(CFG,d)}},()=>{});
 renderOffers();
 function handleAuthState(u){unsubs.forEach(f=>f());unsubs=[];me=u;document.body.classList.remove('locked');if(u)document.body.classList.remove('loading');document.getElementById('modalbg').style.display='none';const box=document.getElementById('authbox');if(!u){document.body.classList.add('locked');balance=0;blocked=false;userProfile={};renderBalance();renderOffers();renderTxns([]);box.innerHTML='';const saved=localStorage.getItem('bdst_remembered_phone')||'';setTimeout(()=>{if(!me)openModal(PH.test(saved)?'pinlogin':'login');document.body.classList.remove('loading')},80);return}
-box.innerHTML='<span style="font-size:13px;margin-right:6px">'+esc(ph())+'</span><button class="pill" onclick="openModal(\'profile\')">Profile</button> <button class="pill" onclick="logoutApp()">Logout</button>';
-unsubs.push(db.collection('users').doc(u.uid).onSnapshot(s=>{if(!s.exists){db.collection('users').doc(u.uid).set({name:'',phone:ph(),district:'',upazila:'',area:'',balance:0,createdAt:FV.serverTimestamp()}).catch(e=>console.error('Profile create failed:',e));return}const d=s.data();balance=Number(d.balance||0);blocked=d.blocked===true;userProfile={name:d.name||'',phone:d.phone||ph(),district:d.district||'',upazila:d.upazila||'',area:d.area||''};renderBalance();renderOffers()},e=>{console.error(e);toast('প্রোফাইল লোড হয়নি: '+(e.code||''))}));
+renderAuth();
+unsubs.push(db.collection('users').doc(u.uid).onSnapshot(s=>{if(!s.exists){db.collection('users').doc(u.uid).set({name:'',phone:ph(),district:'',upazila:'',area:'',balance:0,createdAt:FV.serverTimestamp()}).catch(e=>console.error('Profile create failed:',e));return}const d=s.data();balance=Number(d.balance||0);blocked=d.blocked===true;userProfile={name:d.name||'',phone:d.phone||ph(),district:d.district||'',upazila:d.upazila||'',area:d.area||'',photo:d.photo||''};renderBalance();renderOffers();renderAuth()},e=>{console.error(e);toast('প্রোফাইল লোড হয়নি: '+(e.code||''))}));
 unsubs.push(db.collection('requests').where('uid','==',u.uid).onSnapshot(q=>renderTxns(q.docs.map(d=>({id:d.id,...d.data()}))),e=>console.log(e)))}
 auth.setPersistence(firebase.auth.Auth.Persistence.NONE).then(()=>auth.signOut()).then(()=>auth.onAuthStateChanged(handleAuthState)).catch(e=>{console.error(e);document.body.classList.add('locked');openModal('login');document.body.classList.remove('loading')});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
